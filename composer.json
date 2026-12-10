@@ -73,8 +73,13 @@
         ],
         "files": ["load.environment.php"]
     },
+    "autoload-dev": {
+        "psr-4": {
+            "Consulo\\Tests\\": "tests/src/"
+        }
+    },
     "scripts": {
-        "check:drupal": "drupal-check --no-progress web/themes/custom/consulo_theme",
+        "check:drupal": "drupal-check --no-progress web/themes/custom/consulo_theme tests/src",
         "pre-install-cmd": [
             "DrupalProject\\composer\\ScriptHandler::checkComposerVersion"
         ],
@@ -116,6 +121,7 @@
     },
     "require-dev": {
         "brainsum/drupal-dev-tools": "^7.0",
-        "drupal/devel": "^5.1"
+        "drupal/devel": "^5.1",
+        "weitzman/drupal-test-traits": "^2.7"
     }
 }

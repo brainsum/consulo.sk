@@ -1,0 +1,11 @@
+services:
+  web:
+    environment:
+      DTT_MINK_DRIVER_ARGS: '["chrome", {"goog:chromeOptions": {"args": ["--headless=new"]}}, "http://selenium-chrome:4444/wd/hub"]'
+  selenium-chrome:
+    image: selenium/standalone-chromium:138.0
+    container_name: ddev-${DDEV_SITENAME}-selenium-chrome
+    shm_size: 2gb
+    labels:
+      com.ddev.site-name: ${DDEV_SITENAME}
+      com.ddev.approot: ${DDEV_APPROOT}
