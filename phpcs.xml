@@ -2,6 +2,7 @@
 <ruleset name="Consulo">
   <description>Drupal coding standards for Consulo's custom PHP.</description>
   <file>web/themes/custom</file>
+  <file>tests/src</file>
   <arg name="extensions" value="php,theme,module,inc,install,profile"/>
   <exclude-pattern>*/node_modules/*</exclude-pattern>
   <exclude-pattern>*/vendors/*</exclude-pattern>

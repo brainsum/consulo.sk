@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd"
+         bootstrap="vendor/weitzman/drupal-test-traits/src/bootstrap-fast.php"
+         colors="true"
+         cacheResult="false"
+         failOnRisky="true"
+         failOnWarning="true">
+  <php>
+    <env name="DTT_BASE_URL" value="http://web"/>
+  </php>
+  <testsuites>
+    <testsuite name="existing-site">
+      <directory>tests/src/ExistingSite</directory>
+    </testsuite>
+    <testsuite name="existing-site-javascript">
+      <directory>tests/src/ExistingSiteJavascript</directory>
+    </testsuite>
+  </testsuites>
+</phpunit>

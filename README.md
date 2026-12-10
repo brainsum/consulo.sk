@@ -41,3 +41,20 @@ Run the project's Drupal unit tests with `ddev exec vendor/bin/phpunit`.
 Run `ddev exec vendor/bin/grumphp run` for PHPUnit, PHP linting, Drupal coding
 standards for custom code, and Drupal Check. GrumPHP runs on demand, so a
 Composer install in a Git worktree leaves the repository's shared hooks alone.
+
+### Existing-site tests
+
+Use a disposable local copy of the site. Add `$settings['consulo_existing_site_tests'] = TRUE;`
+to that copy's ignored `web/sites/default/settings.php`. The tests use the
+installed roles and create temporary users and nodes.
+
+```sh
+ddev exec vendor/bin/phpunit -c phpunit.existing-site.xml.dist --testsuite existing-site
+```
+
+To run the JavaScript suite, copy `tests/fixtures/docker-compose.selenium-chrome.yaml`
+into the fixture's `.ddev/` directory, then run `ddev restart` from the fixture.
+
+```sh
+ddev exec vendor/bin/phpunit -c phpunit.existing-site.xml.dist --testsuite existing-site-javascript
+```
