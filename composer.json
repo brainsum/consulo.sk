@@ -51,6 +51,7 @@
     "config": {
         "sort-packages": true,
         "allow-plugins": {
+            "brainsum/drupal-dev-tools": false,
             "composer/installers": true,
             "dealerdirect/phpcodesniffer-composer-installer": true,
             "drupal/console-extend-plugin": true,
@@ -60,7 +61,10 @@
             "phpstan/extension-installer": true,
             "drupal/core-composer-scaffold": true,
             "php-http/discovery": true,
-            "symfony/runtime": true
+            "symfony/runtime": true,
+            "ergebnis/composer-normalize": true,
+            "phpro/grumphp": true,
+            "tbachert/spi": true
         }
     },
     "autoload": {
@@ -70,6 +74,7 @@
         "files": ["load.environment.php"]
     },
     "scripts": {
+        "check:drupal": "drupal-check --no-progress web/themes/custom/consulo_theme",
         "pre-install-cmd": [
             "DrupalProject\\composer\\ScriptHandler::checkComposerVersion"
         ],
@@ -84,6 +89,9 @@
         ]
     },
     "extra": {
+        "grumphp": {
+            "disable-plugin": true
+        },
         "composer-exit-on-patch-failure": true,
         "patchLevel": {
             "drupal/core": "-p2"
@@ -107,6 +115,7 @@
         }
     },
     "require-dev": {
+        "brainsum/drupal-dev-tools": "^7.0",
         "drupal/devel": "^5.1"
     }
 }

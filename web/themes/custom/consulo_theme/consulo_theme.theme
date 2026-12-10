@@ -1,9 +1,13 @@
 <?php
 
 /**
- * Implements hook_preprocess_HOOK().
+ * @file
+ * Preprocess hooks for the Consulo theme.
  */
 
+/**
+ * Implements hook_preprocess_HOOK().
+ */
 function consulo_theme_preprocess_block(&$variables) {
   if ($variables['plugin_id'] !== 'page_title_block') {
     return;
@@ -15,11 +19,13 @@ function consulo_theme_preprocess_block(&$variables) {
   }
 }
 
-
+/**
+ * Implements hook_preprocess_HOOK().
+ */
 function consulo_theme_preprocess_html(&$variables) {
   // Add node id to the body class.
   $node = \Drupal::routeMatch()->getParameter('node');
-  if($node) {
+  if ($node) {
     $variables['attributes']['class'][] = 'node-' . $node->id();
   }
 }

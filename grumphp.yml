@@ -1,0 +1,14 @@
+grumphp:
+  tasks:
+    phplint:
+      triggered_by: [php, theme, module, inc, install, profile]
+    phpcs:
+      standard: phpcs.xml
+      triggered_by: [php, theme, module, inc, install, profile]
+      whitelist_patterns: ['/^web\/(modules|profiles|themes)\/custom\//']
+    composer_script:
+      script: check:drupal
+      triggered_by: [php, theme, module, inc, install, profile]
+    phpunit:
+      config_file: phpunit.xml.dist
+      always_execute: true
