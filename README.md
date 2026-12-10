@@ -34,3 +34,10 @@ Restore the site's public files into `web/sites/default/files/`. A database dump
 Use `ddev drush user:login --uid=<active-admin-uid>` to sign in locally. Check the home page, main navigation, the contact form and the content editor. DDEV captures mail sent through PHP in Mailpit, which you can open with `ddev mailpit`. reCAPTCHA submission testing needs credentials approved for the local hostname.
 
 For subsequent updates, run `ddev composer install`, then repeat the Drush update, import and cache rebuild commands.
+
+## Tests and code checks
+
+Run the project's Drupal unit tests with `ddev exec vendor/bin/phpunit`.
+Run `ddev exec vendor/bin/grumphp run` for PHPUnit, PHP linting, Drupal coding
+standards for custom code, and Drupal Check. GrumPHP runs on demand, so a
+Composer install in a Git worktree leaves the repository's shared hooks alone.

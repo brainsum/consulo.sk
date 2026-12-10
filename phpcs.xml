@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<ruleset name="Consulo">
+  <description>Drupal coding standards for Consulo's custom PHP.</description>
+  <file>web/themes/custom</file>
+  <arg name="extensions" value="php,theme,module,inc,install,profile"/>
+  <exclude-pattern>*/node_modules/*</exclude-pattern>
+  <exclude-pattern>*/vendors/*</exclude-pattern>
+  <rule ref="Drupal"/>
+  <rule ref="DrupalPractice"/>
+</ruleset>
