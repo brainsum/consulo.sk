@@ -3,7 +3,6 @@
 namespace Consulo\Tests\ExistingSiteJavascript;
 
 use Consulo\Tests\IsolatedSiteTrait;
-use Drupal\FunctionalJavascriptTests\JSWebAssert;
 use Drupal\node\NodeInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
@@ -33,7 +32,7 @@ final class NodeCreationTest extends ExistingSiteSelenium2DriverTestBase {
       $page->fillField($field, $value);
     }
 
-    /** @var JSWebAssert $assert */
+    /** @var \Drupal\FunctionalJavascriptTests\JSWebAssert $assert */
     $assert = $this->assertSession();
     $save = $assert->waitForElementVisible('css', '[data-gin-sticky-form-selector="edit-submit"]');
     $this->assertNotNull($save, 'Gin displays the sticky Save button.');
